@@ -11,8 +11,8 @@
     <AssemblyTitle>DeskLink</AssemblyTitle>
     <Product>DeskLink</Product>
     <Description>Manage every connection in one place.</Description>
-    <Version>1.0.1</Version>
-    <FileVersion>1.0.1.0</FileVersion>
+    <Version>1.0.2</Version>
+    <FileVersion>1.0.2.0</FileVersion>
   </PropertyGroup>
 
   <ItemGroup>

@@ -1,13 +1,13 @@
 [Setup]
 AppName=DeskLink
-AppVersion=1.0.1
+AppVersion=1.0.2
 AppPublisher=DeskLink
 AppId={{8E7F3B1A-2D4C-4F6E-9A8B-1C3D5E7F9A0B}
 DefaultDirName={autopf}\DeskLink
 DefaultGroupName=DeskLink
 UninstallDisplayIcon={app}\DeskLink.exe
 OutputDir=G:\desktool
-OutputBaseFilename=DeskLink-Setup-1.0.1
+OutputBaseFilename=DeskLink-Setup-1.0.2
 Compression=lzma2
 SolidCompression=yes
 ArchitecturesInstallIn64BitMode=x64compatible

@@ -1,4 +1,5 @@
 using DeskTool.Models;
+using DeskTool.Services;
 using System.Windows;
 using System.Windows.Controls;
 
@@ -6,13 +7,18 @@ namespace DeskTool.Views;
 
 public partial class SettingsDialog : Window
 {
-    public SettingsDialog(AppTheme currentTheme)
+    private readonly ThemeService _themeService = new();
+
+    public SettingsDialog(AppTheme currentTheme, bool closeToTray)
     {
         InitializeComponent();
         ThemeComboBox.SelectedValue = currentTheme.ToString();
+        CloseToTrayCheckBox.IsChecked = closeToTray;
     }
 
     public AppTheme SelectedTheme { get; private set; } = AppTheme.Dark;
+
+    public bool CloseToTray { get; private set; }
 
     private void SaveButton_Click(object sender, RoutedEventArgs e)
     {
@@ -20,6 +26,9 @@ public partial class SettingsDialog : Window
         {
             SelectedTheme = theme;
         }
+
+        CloseToTray = CloseToTrayCheckBox.IsChecked == true;
+        _themeService.SaveCloseToTray(CloseToTray);
 
         DialogResult = true;
     }

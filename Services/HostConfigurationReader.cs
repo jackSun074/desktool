@@ -62,6 +62,8 @@ public sealed class HostConfigurationReader
     private static string BuildScript(string host, string userName, string password)
     {
         return $@"
+$OutputEncoding = [System.Text.Encoding]::UTF8;
+[Console]::OutputEncoding = [System.Text.Encoding]::UTF8;
 $sec = ConvertTo-SecureString {Quote(password)} -AsPlainText -Force;
 $cred = New-Object System.Management.Automation.PSCredential({Quote(userName)}, $sec);
 try {{

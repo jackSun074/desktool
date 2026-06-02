@@ -3,7 +3,7 @@
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
         Title="设置"
         Width="420"
-        Height="260"
+        Height="320"
         WindowStartupLocation="CenterOwner"
         Background="{DynamicResource AppBackgroundBrush}"
         Foreground="{DynamicResource TextBrush}">
@@ -24,9 +24,14 @@
             <Setter Property="Foreground" Value="{DynamicResource TextBrush}" />
             <Setter Property="BorderBrush" Value="{DynamicResource BorderBrushSoft}" />
         </Style>
+        <Style TargetType="CheckBox">
+            <Setter Property="Foreground" Value="{DynamicResource TextBrush}" />
+            <Setter Property="Margin" Value="0,6,0,0" />
+        </Style>
     </Window.Resources>
     <Grid Margin="20">
         <Grid.RowDefinitions>
+            <RowDefinition Height="Auto" />
             <RowDefinition Height="Auto" />
             <RowDefinition Height="Auto" />
             <RowDefinition Height="*" />
@@ -41,7 +46,11 @@
             </ComboBox>
             <TextBlock Text="切换后会自动保存，下次启动继续使用。" Foreground="{DynamicResource MutedBrush}" Margin="0,10,0,0" />
         </StackPanel>
-        <StackPanel Grid.Row="3" Orientation="Horizontal" HorizontalAlignment="Right">
+        <StackPanel Grid.Row="2" Margin="0,18,0,0">
+            <TextBlock Text="窗口行为" Margin="0,0,0,8" />
+            <CheckBox x:Name="CloseToTrayCheckBox" Content="点击关闭按钮时最小化到任务栏（而不是退出程序）" />
+        </StackPanel>
+        <StackPanel Grid.Row="4" Orientation="Horizontal" HorizontalAlignment="Right">
             <Button Content="取消" Margin="0,0,8,0" Click="CancelButton_Click" />
             <Button Content="保存" Click="SaveButton_Click" />
         </StackPanel>

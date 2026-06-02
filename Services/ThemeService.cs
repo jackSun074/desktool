@@ -35,9 +35,58 @@ public sealed class ThemeService
         }
     }
 
+    public bool LoadCloseToTray()
+    {
+        if (!File.Exists(_settingsPath))
+        {
+            return false;
+        }
+
+        try
+        {
+            var settings = JsonSerializer.Deserialize<AppSettings>(File.ReadAllText(_settingsPath));
+            return settings?.CloseToTray ?? false;
+        }
+        catch
+        {
+            return false;
+        }
+    }
+
     public void SaveTheme(AppTheme theme)
     {
-        var json = JsonSerializer.Serialize(new AppSettings { Theme = theme.ToString() }, new JsonSerializerOptions { WriteIndented = true });
+        var settings = LoadSettings();
+        settings.Theme = theme.ToString();
+        SaveSettings(settings);
+    }
+
+    public void SaveCloseToTray(bool closeToTray)
+    {
+        var settings = LoadSettings();
+        settings.CloseToTray = closeToTray;
+        SaveSettings(settings);
+    }
+
+    private AppSettings LoadSettings()
+    {
+        if (!File.Exists(_settingsPath))
+        {
+            return new AppSettings();
+        }
+
+        try
+        {
+            return JsonSerializer.Deserialize<AppSettings>(File.ReadAllText(_settingsPath)) ?? new AppSettings();
+        }
+        catch
+        {
+            return new AppSettings();
+        }
+    }
+
+    private void SaveSettings(AppSettings settings)
+    {
+        var json = JsonSerializer.Serialize(settings, new JsonSerializerOptions { WriteIndented = true });
         File.WriteAllText(_settingsPath, json);
     }
 
@@ -62,5 +111,6 @@ public sealed class ThemeService
     private sealed class AppSettings
     {
         public string Theme { get; set; } = AppTheme.Dark.ToString();
+        public bool CloseToTray { get; set; }
     }
 }
